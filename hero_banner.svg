@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12161d"/>
+      <stop offset="60%" stop-color="#1a212b"/>
+      <stop offset="100%" stop-color="#12161d"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#2d3646" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#bgGrad)"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+
+  <!-- Top kicker bar -->
+  <line x1="64" y1="68" x2="92" y2="68" stroke="#c4483d" stroke-width="2.5"/>
+  <text x="104" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="3" fill="#c4483d" font-weight="600">SELF-CORRECTING RESEARCH AGENT</text>
+
+  <!-- Main Title -->
+  <text x="64" y="138" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700" fill="#e9e4d6">Field Draft</text>
+  <text x="64" y="182" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#8b93a4">Draft &#x2192; Critique &#x2192; Revise with Live Web Verification &amp; SSE Streaming</text>
+
+  <!-- Badges -->
+  <g transform="translate(64, 214)">
+    <rect x="0" y="0" width="142" height="30" rx="3" fill="#212938" stroke="#c4483d" stroke-width="1.5"/>
+    <text x="71" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#e9e4d6">OpenRouter LLM</text>
+
+    <rect x="156" y="0" width="148" height="30" rx="3" fill="#212938" stroke="#5da399" stroke-width="1.5"/>
+    <text x="230" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#e9e4d6">Tavily Live Search</text>
+
+    <rect x="318" y="0" width="134" height="30" rx="3" fill="#212938" stroke="#dba448" stroke-width="1.5"/>
+    <text x="385" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#e9e4d6">Flask SSE Stream</text>
+  </g>
+
+  <!-- Right-side Pipeline Illustration -->
+  <g transform="translate(660, 56)">
+    <!-- Drop shadow frame -->
+    <rect x="8" y="8" width="476" height="308" rx="6" fill="#0b0e13"/>
+    <rect x="0" y="0" width="476" height="308" rx="6" fill="#1a212b" stroke="#2d3646" stroke-width="2"/>
+
+    <!-- Timeline spine -->
+    <line x1="44" y1="42" x2="44" y2="266" stroke="#2d3646" stroke-width="2"/>
+
+    <!-- Stage 1: Draft -->
+    <circle cx="44" cy="56" r="9" fill="#c4483d"/>
+    <rect x="74" y="34" width="372" height="54" rx="4" fill="#212938" stroke="#c4483d" stroke-width="1.5"/>
+    <text x="90" y="56" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#c4483d">STAGE 1 · DRAFT</text>
+    <text x="90" y="75" font-family="Georgia, serif" font-size="13" fill="#e9e4d6">Initial synthesis + Tavily web_search() calls</text>
+
+    <!-- Stage 2: Critique -->
+    <circle cx="44" cy="136" r="9" fill="#5da399"/>
+    <rect x="74" y="114" width="372" height="54" rx="4" fill="#212938" stroke="#5da399" stroke-width="1.5"/>
+    <text x="90" y="136" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#5da399">STAGE 2 · CRITIQUE_i</text>
+    <text x="90" y="155" font-family="Georgia, serif" font-size="13" fill="#e9e4d6">Audit unverified claims &amp; re-query live web</text>
+
+    <!-- Stage 3: Revision -->
+    <circle cx="44" cy="216" r="9" fill="#dba448"/>
+    <rect x="74" y="194" width="372" height="54" rx="4" fill="#212938" stroke="#dba448" stroke-width="1.5"/>
+    <text x="90" y="216" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#dba448">STAGE 3 · REVISION_i &#x2192; COMPLETE</text>
+    <text x="90" y="235" font-family="Georgia, serif" font-size="13" fill="#e9e4d6">Rewrite verified answer across up to 6 rounds</text>
+
+    <!-- Footer status -->
+    <text x="74" y="284" font-family="ui-monospace, monospace" font-size="11" fill="#8b93a4">GET /api/ask?question=...&amp;rounds=3  &#x2022;  text/event-stream</text>
+  </g>
+
+  <!-- Bottom accent rule -->
+  <line x1="64" y1="364" x2="600" y2="364" stroke="#2d3646" stroke-width="1"/>
+  <text x="64" y="388" font-family="ui-monospace, monospace" font-size="12" fill="#8b93a4">Every stage, search chip, and revision streamed transparently to the browser.</text>
+</svg>

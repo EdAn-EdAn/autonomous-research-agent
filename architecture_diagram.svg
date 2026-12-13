@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560">
+  <rect width="1160" height="560" fill="#FBF7EE"/>
+  <rect x="16" y="16" width="1128" height="528" rx="8" fill="none" stroke="#18181B" stroke-width="2.5"/>
+
+  <!-- Header -->
+  <text x="44" y="58" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#18181B">System Architecture: Streaming Self-Correction Loop</text>
+  <text x="44" y="84" font-family="ui-monospace, monospace" font-size="13" fill="#52525B">Browser EventSource &#x2194; Flask SSE Server &#x2194; OpenRouter + Tavily Verification</text>
+
+  <!-- Column 1: Browser UI -->
+  <g transform="translate(44, 118)">
+    <rect x="6" y="6" width="230" height="360" rx="6" fill="#18181B"/>
+    <rect x="0" y="0" width="230" height="360" rx="6" fill="#FFFDF8" stroke="#18181B" stroke-width="2.5"/>
+    <rect x="0" y="0" width="230" height="40" rx="6" fill="#1a212b"/>
+    <text x="115" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#e9e4d6">1. STATIC/INDEX.HTML</text>
+
+    <rect x="16" y="58" width="198" height="62" rx="4" fill="#F4EFE4" stroke="#18181B" stroke-width="1.8"/>
+    <text x="115" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Composer Form</text>
+    <text x="115" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">question + rounds (0–6)</text>
+
+    <rect x="16" y="138" width="198" height="72" rx="4" fill="#F4EFE4" stroke="#18181B" stroke-width="1.8"/>
+    <text x="115" y="162" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">EventSource Client</text>
+    <text x="115" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">Parses 6 SSE event types</text>
+    <text x="115" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">stage_start / search_*</text>
+
+    <rect x="16" y="228" width="198" height="112" rx="4" fill="#FDF3E3" stroke="#18181B" stroke-width="1.8"/>
+    <text x="115" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Live Timeline Feed</text>
+    <text x="115" y="274" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">Expandable search chips</text>
+    <text x="115" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">Draft / Critique / Revision</text>
+    <text x="115" y="314" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#B45309">Final Answer Card</text>
+  </g>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="282" y1="220" x2="326" y2="220" stroke="#18181B" stroke-width="2.5"/>
+  <polygon points="326,214 338,220 326,226" fill="#18181B"/>
+  <text x="310" y="206" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#18181B">GET</text>
+
+  <line x1="338" y1="310" x2="294" y2="310" stroke="#c4483d" stroke-width="2.5"/>
+  <polygon points="294,304 282,310 294,316" fill="#c4483d"/>
+  <text x="310" y="296" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#c4483d">SSE</text>
+
+  <!-- Column 2: Flask Server -->
+  <g transform="translate(342, 118)">
+    <rect x="6" y="6" width="236" height="360" rx="6" fill="#18181B"/>
+    <rect x="0" y="0" width="236" height="360" rx="6" fill="#FFFDF8" stroke="#18181B" stroke-width="2.5"/>
+    <rect x="0" y="0" width="236" height="40" rx="6" fill="#c4483d"/>
+    <text x="118" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#FFFDF8">2. SERVER.PY (FLASK)</text>
+
+    <rect x="16" y="58" width="204" height="72" rx="4" fill="#FDECEB" stroke="#18181B" stroke-width="1.8"/>
+    <text x="118" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">GET /api/ask</text>
+    <text x="118" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">Validates question &amp; keys</text>
+    <text x="118" y="118" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">Clamps rounds: [0, 6]</text>
+
+    <rect x="16" y="150" width="204" height="90" rx="4" fill="#F4EFE4" stroke="#18181B" stroke-width="1.8"/>
+    <text x="118" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">SSE Generator</text>
+    <text x="118" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3F3F46">data: {json}\n\n</text>
+    <text x="118" y="216" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">X-Accel-Buffering: no</text>
+
+    <rect x="16" y="258" width="204" height="82" rx="4" fill="#F4EFE4" stroke="#18181B" stroke-width="1.8"/>
+    <text x="118" y="282" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Error Boundary</text>
+    <text x="118" y="304" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">Catches exceptions into</text>
+    <text x="118" y="322" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#c4483d">{"type": "error"}</text>
+  </g>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="586" y1="265" x2="630" y2="265" stroke="#18181B" stroke-width="2.5"/>
+  <polygon points="630,259 642,265 630,271" fill="#18181B"/>
+  <text x="614" y="250" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#18181B">yield</text>
+
+  <!-- Column 3: Agent Loop -->
+  <g transform="translate(646, 118)">
+    <rect x="6" y="6" width="236" height="360" rx="6" fill="#18181B"/>
+    <rect x="0" y="0" width="236" height="360" rx="6" fill="#FFFDF8" stroke="#18181B" stroke-width="2.5"/>
+    <rect x="0" y="0" width="236" height="40" rx="6" fill="#5da399"/>
+    <text x="118" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#18181B">3. AGENT.PY LOOP</text>
+
+    <rect x="16" y="58" width="204" height="68" rx="4" fill="#E8F3F1" stroke="#18181B" stroke-width="1.8"/>
+    <text x="118" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Draft Stage</text>
+    <text x="118" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">stream_answer(max=4)</text>
+
+    <rect x="16" y="146" width="204" height="90" rx="4" fill="#E8F3F1" stroke="#18181B" stroke-width="1.8"/>
+    <text x="118" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Critique_i (1..N)</text>
+    <text x="118" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">Finds unverified claims</text>
+    <text x="118" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">&amp; triggers web_search()</text>
+
+    <rect x="16" y="256" width="204" height="84" rx="4" fill="#FDF3E3" stroke="#18181B" stroke-width="1.8"/>
+    <text x="118" y="280" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Revision_i (1..N)</text>
+    <text x="118" y="302" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#3F3F46">Rewrites verified answer</text>
+    <text x="118" y="320" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#B45309">emits "complete"</text>
+  </g>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <line x1="890" y1="210" x2="928" y2="210" stroke="#18181B" stroke-width="2.5"/>
+  <polygon points="928,204 940,210 928,216" fill="#18181B"/>
+  <line x1="890" y1="340" x2="928" y2="340" stroke="#18181B" stroke-width="2.5"/>
+  <polygon points="928,334 940,340 928,346" fill="#18181B"/>
+
+  <!-- Column 4: External APIs -->
+  <g transform="translate(944, 118)">
+    <rect x="6" y="6" width="172" height="162" rx="6" fill="#18181B"/>
+    <rect x="0" y="0" width="172" height="162" rx="6" fill="#FFFDF8" stroke="#18181B" stroke-width="2.5"/>
+    <rect x="0" y="0" width="172" height="36" rx="6" fill="#18181B"/>
+    <text x="86" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFDF8">OPENROUTER</text>
+    <text x="86" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#18181B">OpenAI SDK</text>
+    <text x="86" y="86" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#52525B">nemotron-3-nano</text>
+    <text x="86" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#52525B">tool_calls=[...]</text>
+    <text x="86" y="136" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4483d">max_tool_rounds=4</text>
+
+    <g transform="translate(0, 198)">
+      <rect x="6" y="6" width="172" height="162" rx="6" fill="#18181B"/>
+      <rect x="0" y="0" width="172" height="162" rx="6" fill="#FFFDF8" stroke="#18181B" stroke-width="2.5"/>
+      <rect x="0" y="0" width="172" height="36" rx="6" fill="#dba448"/>
+      <text x="86" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">TAVILY SEARCH</text>
+      <text x="86" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#18181B">POST /search</text>
+      <text x="86" y="86" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#52525B">depth: advanced</text>
+      <text x="86" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#52525B">max_results: 5</text>
+      <text x="86" y="136" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#B45309">timeout: 20s</text>
+    </g>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="44" y="516" font-family="ui-monospace, monospace" font-size="12" fill="#52525B">Note: Total stages = 1 + 2 * rounds (e.g. 3 rounds = 1 draft + 3 critiques + 3 revisions = 7 stages).</text>
+</svg>
