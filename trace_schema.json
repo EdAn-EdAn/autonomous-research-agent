@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutonomousResearchAgentTraceEvent",
+  "description": "SSE event contract emitted by GET /api/ask during Draft -> Critique -> Revision execution.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["type", "stage"],
+      "properties": {
+        "type": { "const": "stage_start" },
+        "stage": {
+          "type": "string",
+          "pattern": "^(draft|critique_[1-6]|revision_[1-6])$"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "query"],
+      "properties": {
+        "type": { "const": "search_start" },
+        "query": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "query", "result"],
+      "properties": {
+        "type": { "const": "search_done" },
+        "query": { "type": "string", "minLength": 1 },
+        "result": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "stage", "content"],
+      "properties": {
+        "type": { "const": "stage_done" },
+        "stage": {
+          "type": "string",
+          "pattern": "^(draft|critique_[1-6]|revision_[1-6])$"
+        },
+        "content": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "content"],
+      "properties": {
+        "type": { "const": "complete" },
+        "content": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "message"],
+      "properties": {
+        "type": { "const": "error" },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
