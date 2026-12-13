@@ -1,0 +1,34 @@
+{
+  "project": "Field Draft — Self-Correcting Research Agent",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "search_backend": "Tavily API (search_depth=advanced, max_results=5, include_answer=True)",
+  "server_limits": {
+    "min_rounds": 0,
+    "max_rounds": 6,
+    "default_rounds": 3,
+    "max_tool_rounds_per_stage": 4,
+    "tavily_timeout_seconds": 20
+  },
+  "stage_structure": {
+    "rounds_0": { "stages": 1, "sequence": ["draft"] },
+    "rounds_1": { "stages": 3, "sequence": ["draft", "critique_1", "revision_1"] },
+    "rounds_3": {
+      "stages": 7,
+      "sequence": ["draft", "critique_1", "revision_1", "critique_2", "revision_2", "critique_3", "revision_3"]
+    },
+    "rounds_6": { "stages": 13, "formula": "1 + 2 * rounds" }
+  },
+  "sse_event_types": [
+    "stage_start",
+    "search_start",
+    "search_done",
+    "stage_done",
+    "complete",
+    "error"
+  ],
+  "design_characteristics": {
+    "transport": "Server-Sent Events (text/event-stream, X-Accel-Buffering: no)",
+    "frontend_stack": "Vanilla HTML/CSS/JS (EventSource, 0 build dependencies)",
+    "backend_stack": "Flask 3.0+ threaded=True"
+  }
+}

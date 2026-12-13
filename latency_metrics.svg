@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440">
+  <rect width="1000" height="440" fill="#FBF7EE"/>
+  <rect x="14" y="14" width="972" height="412" rx="8" fill="none" stroke="#18181B" stroke-width="2.5"/>
+
+  <text x="44" y="54" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#18181B">Stage Scaling &amp; Tool-Call Budget by Refinement Rounds</text>
+  <text x="44" y="78" font-family="ui-monospace, monospace" font-size="12.5" fill="#52525B">Exact architectural bounds enforced in agent.py (max_tool_rounds=4) &amp; server.py (rounds &#x2208; [0, 6])</text>
+
+  <!-- Left Chart: Total Stages = 1 + 2*R -->
+  <g transform="translate(44, 112)">
+    <rect x="0" y="0" width="440" height="276" rx="6" fill="#FFFDF8" stroke="#18181B" stroke-width="2"/>
+    <text x="20" y="30" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#18181B">1. Pipeline Stages (1 + 2 &#x00d7; rounds)</text>
+
+    <!-- Y-axis grid -->
+    <line x1="60" y1="226" x2="410" y2="226" stroke="#18181B" stroke-width="1.8"/>
+    <line x1="60" y1="64" x2="60" y2="226" stroke="#18181B" stroke-width="1.8"/>
+
+    <!-- Bars for R=0,1,2,3,4,5,6 (heights scaled to max 13 -> 143px) -->
+    <!-- R=0: 1 stage -->
+    <rect x="78" y="215" width="32" height="11" fill="#c4483d" stroke="#18181B" stroke-width="1.5"/>
+    <text x="94" y="208" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#18181B">1</text>
+    <text x="94" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">R=0</text>
+
+    <!-- R=1: 3 stages -->
+    <rect x="126" y="193" width="32" height="33" fill="#5da399" stroke="#18181B" stroke-width="1.5"/>
+    <text x="142" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#18181B">3</text>
+    <text x="142" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">R=1</text>
+
+    <!-- R=2: 5 stages -->
+    <rect x="174" y="171" width="32" height="55" fill="#5da399" stroke="#18181B" stroke-width="1.5"/>
+    <text x="190" y="164" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#18181B">5</text>
+    <text x="190" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">R=2</text>
+
+    <!-- R=3 (default): 7 stages -->
+    <rect x="222" y="149" width="32" height="77" fill="#dba448" stroke="#18181B" stroke-width="2"/>
+    <text x="238" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#18181B">7*</text>
+    <text x="238" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#B45309">R=3</text>
+
+    <!-- R=4: 9 stages -->
+    <rect x="270" y="127" width="32" height="99" fill="#5da399" stroke="#18181B" stroke-width="1.5"/>
+    <text x="286" y="120" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#18181B">9</text>
+    <text x="286" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">R=4</text>
+
+    <!-- R=5: 11 stages -->
+    <rect x="318" y="105" width="32" height="121" fill="#5da399" stroke="#18181B" stroke-width="1.5"/>
+    <text x="334" y="98" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#18181B">11</text>
+    <text x="334" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">R=5</text>
+
+    <!-- R=6 (cap): 13 stages -->
+    <rect x="366" y="83" width="32" height="143" fill="#c4483d" stroke="#18181B" stroke-width="1.5"/>
+    <text x="382" y="76" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#18181B">13</text>
+    <text x="382" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#c4483d">R=6</text>
+
+    <text x="20" y="266" font-family="ui-monospace, monospace" font-size="11" fill="#52525B">*Default AGENT_ROUNDS=3 (7 stages); R=6 is hard server cap.</text>
+  </g>
+
+  <!-- Right Chart: Max LLM Turns & Search Guards -->
+  <g transform="translate(516, 112)">
+    <rect x="0" y="0" width="440" height="276" rx="6" fill="#FFFDF8" stroke="#18181B" stroke-width="2"/>
+    <text x="20" y="30" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#18181B">2. Guardrail &amp; Protocol Bounds</text>
+
+    <!-- Spec rows -->
+    <rect x="20" y="54" width="400" height="44" rx="4" fill="#F4EFE4" stroke="#18181B" stroke-width="1.5"/>
+    <text x="34" y="81" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Max Tool Rounds / Stage</text>
+    <text x="404" y="81" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#c4483d">4 + 1 fallback</text>
+
+    <rect x="20" y="108" width="400" height="44" rx="4" fill="#F4EFE4" stroke="#18181B" stroke-width="1.5"/>
+    <text x="34" y="135" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Tavily Results / Query</text>
+    <text x="404" y="135" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#5da399">5 (400 chars ea)</text>
+
+    <rect x="20" y="162" width="400" height="44" rx="4" fill="#F4EFE4" stroke="#18181B" stroke-width="1.5"/>
+    <text x="34" y="189" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">Search HTTP Timeout</text>
+    <text x="404" y="189" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#B45309">20 seconds</text>
+
+    <rect x="20" y="216" width="400" height="44" rx="4" fill="#E8F3F1" stroke="#18181B" stroke-width="1.5"/>
+    <text x="34" y="243" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#18181B">SSE Stream Buffering</text>
+    <text x="404" y="243" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#18181B">Disabled (no-cache)</text>
+  </g>
+</svg>
